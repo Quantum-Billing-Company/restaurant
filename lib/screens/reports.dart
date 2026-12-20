@@ -37,32 +37,37 @@ class ReportsScreen extends StatelessWidget {
       appBar: BlueBar(title: Text(tr('reports'))),
       body: ListView(padding: const EdgeInsets.all(12), children: [
         GridView.count(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        crossAxisCount: MediaQuery.sizeOf(context).width > 600 ? 5 : 3,
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
-        children: [
-          for (final t in tiles)
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => t.$4)),
-                child: Padding(
-                  padding: const EdgeInsets.all(6),
-                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    IconBadge(t.$1, t.$2, size: 48),
-                    const SizedBox(height: 8),
-                    Text(tr(t.$3),
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontWeight: FontWeight.w600)),
-                  ]),
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          crossAxisCount: MediaQuery.sizeOf(context).width > 600 ? 5 : 3,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          children: [
+            for (final t in tiles)
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => t.$4)),
+                  child: Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: SizedBox(
+                          width: 110,
+                          child: Column(mainAxisSize: MainAxisSize.min, children: [
+                            IconBadge(t.$1, t.$2, size: 48),
+                            const SizedBox(height: 8),
+                            Text(tr(t.$3),
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(fontWeight: FontWeight.w600)),
+                          ])),
+                    ),
+                  ),
                 ),
               ),
-            ),
-        ],
+          ],
         ),
         // A plain footnote, opened only when tapped.
         InkWell(
@@ -144,8 +149,7 @@ class _ReportViewState extends State<ReportView> {
                           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                             Text(s.$1, style: Theme.of(context).textTheme.titleMedium),
                             const Divider(),
-                            if (s.$2.isEmpty)
-                              Text(tr('nothing'), style: TextStyle(color: Theme.of(context).hintColor)),
+                            if (s.$2.isEmpty) Text(tr('nothing'), style: TextStyle(color: Theme.of(context).hintColor)),
                             for (final row in s.$2) KV(row.$1, row.$2),
                           ]),
                         ),
@@ -221,8 +225,7 @@ class _SummaryReportScreenState extends State<SummaryReportScreen> {
                   Row(children: [
                     Expanded(child: _Big(tr('sales'), app.money(r.sales), cs.primary)),
                     const SizedBox(width: 8),
-                    Expanded(
-                        child: _Big(tr('net_profit'), app.money(r.net), r.net >= 0 ? Colors.green.shade700 : cs.error)),
+                    Expanded(child: _Big(tr('net_profit'), app.money(r.net), r.net >= 0 ? Colors.green.shade700 : cs.error)),
                   ]),
                   if (_series.length > 1)
                     Card(
@@ -232,8 +235,7 @@ class _SummaryReportScreenState extends State<SummaryReportScreen> {
                           Row(children: [
                             Icon(Icons.bar_chart_rounded, color: cs.primary),
                             const SizedBox(width: 6),
-                            Text(tr(_monthly ? 'sales_by_month' : 'sales_by_day'),
-                                style: Theme.of(context).textTheme.titleSmall),
+                            Text(tr(_monthly ? 'sales_by_month' : 'sales_by_day'), style: Theme.of(context).textTheme.titleSmall),
                           ]),
                           const SizedBox(height: 10),
                           SizedBox(height: 140, child: SalesBars(_series, monthly: _monthly)),

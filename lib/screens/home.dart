@@ -235,16 +235,15 @@ class _HomeScreenState extends State<HomeScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 10, 8, 0),
                 child: Row(children: [
-                  _stat(Icons.table_restaurant_rounded, const Color(0xFF1B7F4B), tr('tables_busy'),
-                      '${b.busyTables}/${b.tables}', const TablesScreen()),
-                  _stat(Icons.soup_kitchen_rounded, const Color(0xFFE65100), tr('in_kitchen'), '${b.kitchen}',
-                      const KitchenScreen()),
+                  _stat(Icons.table_restaurant_rounded, const Color(0xFF1B7F4B), tr('tables_busy'), '${b.busyTables}/${b.tables}',
+                      const TablesScreen()),
+                  _stat(Icons.soup_kitchen_rounded, const Color(0xFFE65100), tr('in_kitchen'), '${b.kitchen}', const KitchenScreen()),
                   if (b.ready + b.out > 0)
                     _stat(Icons.room_service_rounded, const Color(0xFF0277BD), tr('ready_or_out'), '${b.ready + b.out}',
                         const OrdersScreen(tab: 1))
                   else
-                    _stat(Icons.event_seat_rounded, const Color(0xFF5E35B1), tr('reservations_today'),
-                        '${b.reservationsToday}', const AppointmentsScreen()),
+                    _stat(Icons.event_seat_rounded, const Color(0xFF5E35B1), tr('reservations_today'), '${b.reservationsToday}',
+                        const AppointmentsScreen()),
                   _stat(Icons.payments_rounded, const Color(0xFFF4A300), tr('today_revenue'), app.money(b.revenueToday),
                       const InvoicesScreen()),
                 ]),
@@ -269,18 +268,22 @@ class _HomeScreenState extends State<HomeScreen> {
                           final side = c.biggest.shortestSide;
                           final icon = (side * 0.42).clamp(50.0, 92.0);
                           final font = (side * 0.085).clamp(13.0, 18.0);
-                          return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            IconBadge(t.$1, t.$2, size: icon),
-                            SizedBox(height: icon * 0.16),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 4),
-                              child: Text(tr(t.$3),
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: font)),
-                            ),
-                          ]);
+                          return FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: SizedBox(
+                                  width: c.maxWidth,
+                                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                                    IconBadge(t.$1, t.$2, size: icon),
+                                    SizedBox(height: icon * 0.16),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                                      child: Text(tr(t.$3),
+                                          textAlign: TextAlign.center,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(fontWeight: FontWeight.w600, fontSize: font)),
+                                    ),
+                                  ])));
                         }),
                       ),
                     ),

@@ -124,10 +124,18 @@ class _KitchenScreenState extends State<KitchenScreen> {
                   child: GridView.builder(
                     padding: const EdgeInsets.all(10),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: width > 1400 ? 5 : width > 1100 ? 4 : width > 800 ? 3 : width > 520 ? 2 : 1,
+                      crossAxisCount: width > 1400
+                          ? 5
+                          : width > 1100
+                              ? 4
+                              : width > 800
+                                  ? 3
+                                  : width > 520
+                                      ? 2
+                                      : 1,
                       mainAxisSpacing: 10,
                       crossAxisSpacing: 10,
-                      mainAxisExtent: 320,
+                      mainAxisExtent: MediaQuery.textScalerOf(context).scale(320).clamp(320.0, 560.0),
                     ),
                     itemCount: orders.length,
                     itemBuilder: (_, i) => _Ticket(
@@ -179,6 +187,8 @@ class _Ticket extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                 Text('#${order.ticket}${order.staffName != null && app.multiStaff ? ' · ${order.staffName}' : ''}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: Colors.white70, fontSize: 12)),
               ]),
             ),
@@ -194,11 +204,13 @@ class _Ticket extends StatelessWidget {
           child: ListView(padding: const EdgeInsets.symmetric(vertical: 4), children: [
             for (final it in order.items)
               InkWell(
-                onTap: () => onMove([it], switch (it.kitchen) {
-                  'new' => 'cooking',
-                  'cooking' => 'ready',
-                  _ => 'cooking',
-                }),
+                onTap: () => onMove(
+                    [it],
+                    switch (it.kitchen) {
+                      'new' => 'cooking',
+                      'cooking' => 'ready',
+                      _ => 'cooking',
+                    }),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -231,13 +243,13 @@ class _Ticket extends StatelessWidget {
               ? OutlinedButton.icon(
                   onPressed: () => onMove(order.items, 'served'),
                   icon: const Icon(Icons.done_all_rounded),
-                  label: Text(tr('mark_served')),
+                  label: Text(tr('mark_served'), maxLines: 1, overflow: TextOverflow.ellipsis),
                 )
               : FilledButton.icon(
                   style: FilledButton.styleFrom(backgroundColor: allCooking ? kitchenColors['ready'] : kitchenColors['cooking']),
                   onPressed: () => onMove(waiting, allCooking ? 'ready' : 'cooking'),
                   icon: Icon(allCooking ? Icons.room_service_rounded : Icons.local_fire_department_rounded),
-                  label: Text(tr(allCooking ? 'bump_ready' : 'start_cooking')),
+                  label: Text(tr(allCooking ? 'bump_ready' : 'start_cooking'), maxLines: 1, overflow: TextOverflow.ellipsis),
                 ),
         ),
       ]),

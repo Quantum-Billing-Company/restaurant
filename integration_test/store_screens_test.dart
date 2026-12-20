@@ -178,11 +178,16 @@ void main() {
     }
     await home();
     if (await open(tr('new_order'))) {
-      for (final name in [s('Mixed grill', 'مشاوي مشكلة'), s('Hummus', 'حمص'), s('Fattoush', 'فتوش'), s('Hummus', 'حمص')]) {
+      for (final (cat, name) in [
+        (s('Grills', 'المشويات'), s('Mixed grill', 'مشاوي مشكلة')),
+        (s('Starters', 'المقبلات'), s('Hummus', 'حمص')),
+        (s('Starters', 'المقبلات'), s('Fattoush', 'فتوش')),
+        (s('Starters', 'المقبلات'), s('Hummus', 'حمص')),
+        (s('Cold drinks', 'المشروبات الباردة'), s('Lemon mint', 'ليمون بالنعناع')),
+      ]) {
+        await open(cat);
         final g = find.text(name);
         if (g.evaluate().isNotEmpty) {
-          await t.ensureVisible(g.first);
-          await t.pump(const Duration(milliseconds: 300));
           await t.tap(g.first);
           await settle();
         }
