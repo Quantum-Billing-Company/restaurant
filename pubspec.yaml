@@ -1,0 +1,70 @@
+name: restaurant_manager
+description: "Quantum Restaurant - free offline restaurant POS with tables, dine-in, takeaway and delivery, a kitchen screen, two printers, QR ordering, a built-in server and ZATCA."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  # Lower bounds only: CI resolves the newest compatible versions and
+  # uploads pubspec.lock; pin from it once the first build is green.
+  sqflite: ">=2.3.0"
+  path: ">=1.9.0"
+  path_provider: ">=2.1.0"
+  pdf: ">=3.11.0"
+  printing: ">=5.13.0"
+  mobile_scanner: ">=5.0.0"
+  share_plus: ">=11.0.0"
+  file_picker: ">=8.0.0"
+  url_launcher: ">=6.3.0"
+  mailer: ">=6.1.0"
+  flutter_secure_storage: ">=9.2.0"
+  http: ">=1.2.0"
+  crypto: ">=3.0.3"
+  pointycastle: ">=3.9.1"
+  audioplayers: ">=6.1.0"
+  package_info_plus: ">=8.0.0"
+  # Already in the tree through pdf/image; used for .xlsx import and export.
+  archive: ">=4.0.0"
+  xml: ">=6.5.0"
+  wakelock_plus: ">=1.2.0"
+  # SQLite on Windows and Linux desktops (also runs the database code in unit tests).
+  sqflite_common_ffi: ">=2.3.0"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_driver:
+    sdk: flutter
+  flutter_lints: ">=4.0.0"
+  flutter_launcher_icons: ">=0.14.1"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/Cairo.ttf
+    - assets/fonts/Lalezar-Regular.ttf
+    - assets/sounds/
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo.ttf
+    - family: Lalezar
+      fonts:
+        - asset: assets/fonts/Lalezar-Regular.ttf
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icon/icon.png
+  adaptive_icon_background: assets/icon/icon_bg.png
+  adaptive_icon_foreground: assets/icon/icon_fg.png
+  min_sdk_android: 24

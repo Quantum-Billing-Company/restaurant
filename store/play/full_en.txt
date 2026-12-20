@@ -1,0 +1,59 @@
+Quantum Restaurant is a free point of sale for restaurants, cafes and food trucks. It works fully offline: orders, tables, the menu and customers stay in a database on your phone, tablet or PC, and one device can serve all the others on the restaurant's Wi-Fi. Arabic and English, for the screens and for every printout.
+
+DINE-IN, TAKEAWAY AND DELIVERY
+• Open an order on a table, for takeaway or for delivery
+• Add rounds to an open table and send each round to the kitchen
+• Split the bill, take cash with change, card, credit or charge it to the customer's account
+• Discount and service charge per order, and move guests to another table
+
+TABLES
+• A floor plan by area: free, seated, cooking, ready, waiting for the bill and guests calling
+• Reservations with guests, time and table, and seat them in one tap
+• Print a QR card for every table
+
+QR MENU AND ORDERING
+• Guests scan the table's code, see the menu with prices and order from their phone
+• They can ask for the bill or call the waiter
+• Takeaway orders from a QR code at the counter, with a link to follow the order
+• Staff accept each QR order before it goes to the kitchen, or let it go straight through
+
+KITCHEN
+• A kitchen screen with the age of every order and a beep for new ones
+• Mark items cooking and ready; the counter sees ready orders at once
+• Kitchen and counter stations, so drinks and food go to the right place
+
+TWO PRINTERS
+• Printer 1 for receipts and the counter, printer 2 for kitchen tickets
+• Network (ESC/POS), Windows or Android printers, 80 mm or 58 mm
+• Tickets for each round and for cancelled items; the cash drawer opens on payment
+
+MENU
+• Categories, descriptions, prices and costs
+• Mark an item sold out in one tap, and choose what shows on the QR menu
+• Stock for bottled drinks and other items you count
+• A sample menu and 12 tables to start with, in Arabic or English
+
+SEVERAL DEVICES
+• The built-in server runs on the Windows PC or an Android tablet
+• Tills, waiters' phones and the kitchen tablet connect by scanning a code
+• Every device sees the same tables, orders and menu
+
+CUSTOMERS AND STAFF
+• Find a customer by phone; keep address, notes and a discount
+• Prepaid credit with bonus top-ups
+• WhatsApp messages when an order is ready or on its way
+• Managers, cashiers, waiters, chefs and drivers, with hours, salary and commission
+
+SAUDI ARABIA (ZATCA)
+• Tax invoices with the QR code
+• Phase 2 (Fatoora): sign and report each invoice, and a credit note when one is voided
+
+REPORTS
+• Orders, menu items, tables, deliveries, staff, customers, sales, tax, expenses, purchases and stock, with PDF export
+
+ALSO
+• Purchases from suppliers and expenses
+• Backup and restore of the whole database to one file
+• No account, no ads, no tracking
+
+Need branches, accounting or more users? See Quantum Billing, from the same team.

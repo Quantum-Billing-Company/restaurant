@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Restaurant: free restaurant and cafe POS that works offline, in Arabic and English</title>
+<meta name="description" content="Quantum Restaurant is free point of sale and management software for restaurants and cafes on Android and Windows: dine-in, takeaway and delivery, tables, a kitchen screen, two printers for receipts and kitchen tickets, a QR menu that guests order from, reservations, a built-in server for several devices, ZATCA e-invoicing and reports, in Arabic and English.">
+<meta property="og:title" content="Quantum Restaurant: free offline restaurant POS">
+<meta property="og:description" content="Tables, kitchen screen, two printers, QR menu ordering, takeaway and delivery on Android and Windows, with no internet needed. Arabic and English, ZATCA ready.">
+<meta property="og:image" content="https://quantum-billing-company.github.io/restaurant/icon.png">
+<meta name="theme-color" content="#1B7F4B">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --blue: #1B7F4B; --blue2: #3FAF6A; --deep: #0B4A2C; --ink: #16231b; --muted: #5b6b61; --bg: #f2f7f1; --line: #e0e9e2; --saffron: #F4A300; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; }
+  [dir=rtl] body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar: stays on top while scrolling */
+  nav.bar { position: sticky; top: 0; z-index: 20; background: rgba(11,74,44,.94); backdrop-filter: blur(8px); color: #fff; }
+  nav.bar .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+  nav.bar img { width: 36px; height: 36px; border-radius: 10px; }
+  nav.bar b { font-size: 18px; flex: 1; white-space: nowrap; }
+  nav.bar a { color: #fff; text-decoration: none; opacity: .88; font-size: 15px; }
+  nav.bar a:hover { opacity: 1; }
+  .links { display: flex; gap: 20px; }
+  .lang { font: inherit; font-size: 14px; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .lang:hover { background: rgba(255,255,255,.26); }
+
+  header.hero { background: radial-gradient(circle at 12% 20%, rgba(255,255,255,.16) 0 70px, transparent 71px), radial-gradient(circle at 88% 12%, rgba(255,255,255,.12) 0 40px, transparent 41px), radial-gradient(circle at 70% 88%, rgba(255,255,255,.1) 0 90px, transparent 91px), linear-gradient(160deg, var(--deep), var(--blue) 50%, var(--blue2)); color: #fff; padding: 56px 0 78px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+  .pill { display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 4px 14px; font-size: 14px; margin-bottom: 16px; }
+  h1 { font-size: 46px; line-height: 1.18; margin: 0 0 16px; }
+  .lead { font-size: 19px; opacity: .93; margin: 0 0 26px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; background: #fff; color: var(--blue); font-weight: 600; text-decoration: none; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .btn.solid { background: var(--blue); color: #fff; }
+  .btn.gold { background: var(--saffron); color: #3A2600; }
+  .btn.line { background: #fff; color: var(--blue); border: 1px solid var(--line); }
+  .hero-shot { border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.35); width: 100%; display: block; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; font-size: 15px; opacity: .92; padding: 0; list-style: none; }
+  .facts li::before { content: "✓"; margin-inline-end: 7px; font-weight: 700; color: var(--saffron); }
+
+  section { padding: 68px 0; scroll-margin-top: 60px; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 32px; margin: 0 0 10px; line-height: 1.3; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 32px; max-width: 780px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px; transition: box-shadow .2s, transform .2s; }
+  .feature:hover { box-shadow: 0 10px 28px rgba(20,32,46,.08); transform: translateY(-2px); }
+  .feature i { display: block; width: 42px; height: 42px; border-radius: 50%; margin-bottom: 12px; }
+  .feature h3 { margin: 0 0 6px; font-size: 17px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .gallery figure, .phones figure { margin: 0; }
+  .gallery figure { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .gallery img { width: 100%; display: block; }
+  .gallery figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  .prints { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .phones figure { text-align: center; }
+  .phones img { width: 100%; border-radius: 22px; border: 6px solid #1b2430; display: block; }
+  .phones figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  a.zoom { display: block; cursor: zoom-in; position: relative; }
+  a.zoom::after { content: "⤢"; position: absolute; top: 10px; inset-inline-end: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(15,27,43,.6); color: #fff;
+                  display: flex; align-items: center; justify-content: center; font-size: 17px; opacity: 0; transition: opacity .2s; }
+  a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+  .steps li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; padding-inline-start: 60px; position: relative; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; inset-inline-start: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+                      background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+  .tabs button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .tabs button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  code { direction: ltr; unicode-bidi: isolate; background: #e4f3e8; padding: 1px 6px; border-radius: 6px; }
+
+  .dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .dl a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-decoration: none; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .dl a:hover { border-color: var(--blue); box-shadow: 0 10px 28px rgba(27,127,75,.14); }
+  .dl b { display: block; font-size: 17px; color: var(--blue); margin-bottom: 4px; }
+  .dl span { color: var(--muted); font-size: 15px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details p { margin: 0 0 14px; color: var(--muted); }
+
+  .qb { background: linear-gradient(135deg, #06301c, var(--deep) 55%, var(--blue)); color: #fff; }
+  .qb .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
+  .qb h2 { color: #fff; }
+  .qb .sub { color: #d5f0dd; }
+  .qb ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qb li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+  .qb li small { display: block; font-weight: 400; color: #b9e6c6; font-size: 14px; margin-top: 2px; }
+  .qb .tag { display: inline-block; background: var(--saffron); color: #3A2600; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 12px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .qb .wrap { grid-template-columns: 1fr; } .qb ul { grid-template-columns: 1fr; } }
+  footer { background: #08301d; color: #bcd1c3; padding: 36px 0; font-size: 15px; }
+  footer a { color: #fff; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
+
+  /* Image viewer */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(8,14,22,.94); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 56px 64px 20px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: calc(100vh - 130px); border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; opacity: 0; transition: opacity .2s; }
+  .lb img.ready { opacity: 1; }
+  .lb .cap { color: #e6edf6; margin-top: 14px; font-size: 15px; text-align: center; }
+  .lb .count { color: #93a3b8; font-size: 13px; margin-inline-start: 10px; }
+  .lb button { position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; border-radius: 50%; width: 46px; height: 46px; font-size: 22px; line-height: 1; }
+  .lb button:hover { background: rgba(255,255,255,.25); }
+  .lb .x { top: 12px; inset-inline-end: 14px; }
+  .lb .prev, .lb .next { top: 50%; transform: translateY(-50%); }
+  .lb .prev { left: 12px; } .lb .next { right: 12px; }
+  .lb .open-full { position: absolute; top: 22px; inset-inline-start: 18px; color: #b8c4d6; font-size: 14px; }
+  body.locked { overflow: hidden; }
+
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } h1 { font-size: 34px; } .links { display: none; } .gallery { grid-template-columns: 1fr; }
+                              .lb { padding: 56px 8px 16px; } .lb .prev, .lb .next { top: auto; bottom: 14px; transform: none; } }
+</style>
+</head>
+<body>
+<nav class="bar">
+  <div class="wrap">
+    <img src="icon.png" alt="">
+    <b data-t="brand">Quantum Restaurant</b>
+    <div class="links">
+      <a href="#features" data-t="nav_features">Features</a>
+      <a href="#screens" data-t="nav_screens">Screens</a>
+      <a href="#download" data-t="nav_download">Download</a>
+      <a href="#faq" data-t="nav_faq">FAQ</a>
+      <a href="#quantum-billing" data-t="nav_qb">Quantum Billing</a>
+    </div>
+    <button class="lang" id="lang" lang="ar">العربية</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill" data-t="pill">Free · Android and Windows · Arabic and English</span>
+      <h1 data-t="h1">Run your restaurant from the table to the kitchen to the door, even offline</h1>
+      <p class="lead" data-t="lead">Seat guests, take dine-in, takeaway and delivery orders, send each round to the kitchen screen and the kitchen printer, and print the bill on the receipt printer. Guests can scan the QR code on their table to see the menu and order. One device serves every till, waiter's phone and kitchen tablet on the restaurant's Wi-Fi.</p>
+      <div class="btns">
+        <a class="btn gold" href="https://play.google.com/store/apps/details?id=com.quantumbilling.restaurant" data-t="btn_play">Get it on Google Play</a>
+        <a class="btn ghost" href="https://github.com/Quantum-Billing-Company/restaurant/releases/latest/download/quantum-restaurant-setup.exe" data-t="btn_win">Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/Quantum-Billing-Company/restaurant" data-t="btn_src">Source code</a>
+      </div>
+      <ul class="facts">
+        <li data-t="fact1">Works with no internet</li>
+        <li data-t="fact2">Kitchen and receipt printers</li>
+        <li data-t="fact3">QR menu ordering</li>
+        <li data-t="fact4">ZATCA Phase 1 and 2</li>
+      </ul>
+    </div>
+    <div id="hero-shot" class="phones" style="max-width:300px;margin:0 auto"></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-t="feat_h">Everything a restaurant or cafe needs, in one app</h2>
+    <p class="sub" data-t="feat_sub">Your data stays on your own devices. Nothing is sent anywhere unless you choose to: a WhatsApp message to a customer, a shared invoice, a backup, ZATCA reporting or an update check on Windows.</p>
+    <div class="features" id="features-list"></div>
+  </div>
+</section>
+
+<section id="screens" class="alt">
+  <div class="wrap">
+    <h2 data-t="phone_h">See it on the phone</h2>
+    <p class="sub" data-t="phone_sub">A demo restaurant in English or Arabic. The same app runs on tablets and on Windows with a wider layout. Click a picture to enlarge it.</p>
+    <div class="tabs" data-for="mobile"><button data-l="en">English</button><button data-l="ar">العربية</button></div>
+    <div class="phones" id="mobile"></div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2 data-t="start_h">Ready in a minute</h2>
+    <ol class="steps">
+      <li data-t="start_1">Install from Google Play, or run the Windows installer (no admin rights needed).</li>
+      <li data-t="start_2">Enter the restaurant's name and yours, or choose <b>several staff</b>.</li>
+      <li data-t="start_3">Keep the <b>sample menu</b> on to start with starters, grills, main dishes, desserts, drinks and 12 tables.</li>
+      <li data-t="start_4">Take your first order. On the other devices, choose <b>Connect to the restaurant server</b> and scan the code on the main device.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="download" class="alt">
+  <div class="wrap">
+    <h2 data-t="dl_h">Download</h2>
+    <p class="sub" data-t="dl_sub">Free to use, including for a working restaurant.</p>
+    <div class="dl">
+      <a href="https://play.google.com/store/apps/details?id=com.quantumbilling.restaurant"><b data-t="dl_play">Google Play</b><span data-t="dl_play_d">For Android phones and tablets. Updates come through the Play Store.</span></a>
+      <a href="https://github.com/Quantum-Billing-Company/restaurant/releases/latest/download/quantum-restaurant-setup.exe"><b data-t="dl_setup">Windows installer</b><span data-t="dl_setup_d">Installs for the current user. Upgrades keep your data, and the app offers new versions itself.</span></a>
+      <a href="https://github.com/Quantum-Billing-Company/restaurant/releases/latest/download/quantum-restaurant-windows.zip"><b data-t="dl_zip">Windows, no install</b><span data-t="dl_zip_d">Unzip and run restaurant_manager.exe.</span></a>
+      <a href="https://github.com/Quantum-Billing-Company/restaurant/releases"><b data-t="dl_all">All versions</b><span data-t="dl_all_d">Earlier releases and what changed in each one.</span></a>
+    </div>
+    <p class="note" data-t="dl_note">Need branches, accounting and more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>, from the same team.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 data-t="faq_h">Questions and answers</h2>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<section id="quantum-billing" class="qb">
+  <div class="wrap">
+    <div>
+      <span class="tag" data-t="qb_tag">From the same team</span>
+      <h2 data-t="qb_h">Opening more branches? Try Quantum Billing</h2>
+      <p class="sub" data-t="qb_sub">Quantum Restaurant is made for one restaurant. When you need branches, full accounting, more users and more reports, Quantum Billing is the complete system from the team behind this app.</p>
+      <div class="btns">
+        <a class="btn" data-href="qb" href="https://www.quantum-billing.com/en" data-t="qb_btn">Visit Quantum Billing</a>
+      </div>
+    </div>
+    <ul>
+      <li data-t="qb_1">Branches<small>Several shops in one system</small></li>
+      <li data-t="qb_2">Full accounting<small>Accounts, journals and financial statements</small></li>
+      <li data-t="qb_3">More users<small>Each employee with their own login and rights</small></li>
+      <li data-t="qb_4">More reports<small>For managers, accountants and owners</small></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span data-t="foot1">Quantum Restaurant, by Quantum Billing, LLC.</span><br><span data-t="foot2">Need branches, accounting or more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>.</span></div>
+    <div><a href="privacy.html" data-t="foot_privacy">Privacy policy</a> · <a href="https://github.com/Quantum-Billing-Company/restaurant" data-t="btn_src">Source code</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <a class="open-full" id="lb-full" target="_blank" rel="noopener" data-t="lb_full">Open full size</a>
+  <button class="x" id="lb-x" aria-label="Close">✕</button>
+  <button class="prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="">
+  <div class="cap"><span id="lb-cap"></span><span class="count" id="lb-count"></span></div>
+  <button class="next" id="lb-next" aria-label="Next">›</button>
+</div>
+
+<script>
+const T = {
+  brand: ['Quantum Restaurant', 'كوانتم للمطاعم'],
+  nav_features: ['Features', 'المزايا'], nav_screens: ['Screens', 'الشاشات'], nav_download: ['Download', 'التحميل'], nav_faq: ['FAQ', 'أسئلة شائعة'], nav_qb: ['Quantum Billing', 'كوانتم بيلنج'],
+  pill: ['Free · Android and Windows · Arabic and English', 'مجاني · أندرويد وويندوز · عربي وإنجليزي'],
+  h1: ['Run your restaurant from the table to the kitchen to the door, even offline', 'أدِر مطعمك من الطاولة إلى المطبخ إلى باب العميل، حتى بدون إنترنت'],
+  lead: ['Seat guests, take dine-in, takeaway and delivery orders, send each round to the kitchen screen and the kitchen printer, and print the bill on the receipt printer. Guests can scan the QR code on their table to see the menu and order. One device serves every till, waiter\'s phone and kitchen tablet on the restaurant\'s Wi-Fi.',
+         'أجلس الضيوف، واستلم طلبات الصالة والسفري والتوصيل، وأرسل كل دفعة إلى شاشة المطبخ وطابعة المطبخ، واطبع الفاتورة على طابعة الإيصالات. ويمكن للضيوف مسح رمز QR على الطاولة لرؤية قائمة الطعام والطلب. وجهاز واحد يخدم كل الكاشيرات وجوالات النُدُل وجهاز المطبخ على شبكة الواي فاي في المطعم.'],
+  btn_play: ['Get it on Google Play', 'حمّله من Google Play'], btn_win: ['Download for Windows', 'تحميل لويندوز'], btn_src: ['Source code', 'الشيفرة المصدرية'],
+  fact1: ['Works with no internet', 'يعمل بدون إنترنت'], fact2: ['Kitchen and receipt printers', 'طابعة للمطبخ وأخرى للإيصالات'], fact3: ['QR menu ordering', 'الطلب من منيو QR'], fact4: ['ZATCA Phase 1 and 2', 'زاتكا المرحلة الأولى والثانية'],
+  feat_h: ['Everything a restaurant or cafe needs, in one app', 'كل ما يحتاجه المطعم أو المقهى في تطبيق واحد'],
+  feat_sub: ['Your data stays on your own devices. Nothing is sent anywhere unless you choose to: a WhatsApp message to a customer, a shared invoice, a backup, ZATCA reporting or an update check on Windows.',
+             'بياناتك تبقى على أجهزتك. لا يُرسل شيء إلا عندما تختار أنت: رسالة واتساب للعميل، أو فاتورة تشاركها، أو نسخة احتياطية، أو الربط مع زاتكا، أو البحث عن تحديث في ويندوز.'],
+  phone_h: ['See it on the phone', 'شاهده على الجوال'],
+  phone_sub: ['A demo restaurant in English or Arabic. The same app runs on tablets and on Windows with a wider layout. Click a picture to enlarge it.',
+              'مطعم تجريبي بالعربية أو الإنجليزية. التطبيق نفسه يعمل على الأجهزة اللوحية وويندوز بتصميم أعرض. اضغط على أي صورة لتكبيرها.'],
+  start_h: ['Ready in a minute', 'جاهز خلال دقيقة'],
+  start_1: ['Install from Google Play, or run the Windows installer (no admin rights needed).', 'ثبّته من Google Play، أو شغّل مثبّت ويندوز (لا يحتاج صلاحيات المسؤول).'],
+  start_2: ['Enter the restaurant\'s name and yours, or choose <b>several staff</b>.', 'اكتب اسم المطعم واسمك، أو اختر <b>عدة موظفين</b>.'],
+  start_3: ['Keep the <b>sample menu</b> on to start with starters, grills, main dishes, desserts, drinks and 12 tables.', 'أبقِ <b>قائمة الطعام التجريبية</b> مفعّلة لتبدأ بالمقبلات والمشويات والأطباق الرئيسية والحلويات والمشروبات و12 طاولة.'],
+  start_4: ['Take your first order. On the other devices, choose <b>Connect to the restaurant server</b> and scan the code on the main device.', 'استلم أول طلب. وعلى الأجهزة الأخرى اختر <b>الاتصال بخادم المطعم</b> وامسح الرمز الظاهر على الجهاز الرئيسي.'],
+  dl_h: ['Download', 'التحميل'], dl_sub: ['Free to use, including for a working restaurant.', 'مجاني للاستخدام، حتى في مطعم يعمل فعلاً.'],
+  dl_play: ['Google Play', 'Google Play'], dl_play_d: ['For Android phones and tablets. Updates come through the Play Store.', 'لجوالات وأجهزة أندرويد اللوحية. تصل التحديثات عبر المتجر.'],
+  dl_setup: ['Windows installer', 'مثبّت ويندوز'], dl_setup_d: ['Installs for the current user. Upgrades keep your data, and the app offers new versions itself.', 'يُثبَّت للمستخدم الحالي. التحديثات تحافظ على بياناتك، والتطبيق يعرض الإصدارات الجديدة بنفسه.'],
+  dl_zip: ['Windows, no install', 'ويندوز بدون تثبيت'], dl_zip_d: ['Unzip and run restaurant_manager.exe.', 'فك الضغط وشغّل restaurant_manager.exe.'],
+  dl_all: ['All versions', 'كل الإصدارات'], dl_all_d: ['Earlier releases and what changed in each one.', 'الإصدارات السابقة وما تغيّر في كل منها.'],
+  dl_note: ['Need branches, accounting and more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>, from the same team.',
+            'تحتاج فروعاً ومحاسبة ومستخدمين أكثر؟ اطّلع على <a href="https://www.quantum-billing.com/ar/">كوانتم بيلنج</a> من نفس الفريق.'],
+  faq_h: ['Questions and answers', 'أسئلة وأجوبة'],
+  qb_tag: ['From the same team', 'من نفس الفريق'],
+  qb_h: ['Opening more branches? Try Quantum Billing', 'تفتح فروعاً أكثر؟ جرّب كوانتم بيلنج'],
+  qb_sub: ['Quantum Restaurant is made for one restaurant. When you need branches, full accounting, more users and more reports, Quantum Billing is the complete system from the team behind this app.',
+           'كوانتم للمطاعم مصمم لمطعم واحد. عندما تحتاج فروعاً ومحاسبة كاملة ومستخدمين وتقارير أكثر، فإن كوانتم بيلنج هو النظام المتكامل من الفريق نفسه.'],
+  qb_btn: ['Visit Quantum Billing', 'زر موقع كوانتم بيلنج'],
+  qb_1: ['Branches<small>Several restaurants in one system</small>', 'الفروع<small>عدة مطاعم في نظام واحد</small>'],
+  qb_2: ['Full accounting<small>Accounts, journals and financial statements</small>', 'محاسبة كاملة<small>حسابات وقيود وقوائم مالية</small>'],
+  qb_3: ['More users<small>Each employee with their own login and rights</small>', 'مستخدمون أكثر<small>لكل موظف دخوله وصلاحياته</small>'],
+  qb_4: ['More reports<small>For managers, accountants and owners</small>', 'تقارير أكثر<small>للمديرين والمحاسبين والملاك</small>'],
+  foot1: ['Quantum Restaurant, by Quantum Billing, LLC.', 'كوانتم للمطاعم، من Quantum Billing, LLC.'],
+  foot2: ['Need branches, accounting or more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>.',
+          'تحتاج فروعاً ومحاسبة ومستخدمين أكثر؟ اطّلع على <a href="https://www.quantum-billing.com/ar/">كوانتم بيلنج</a>.'],
+  foot_privacy: ['Privacy policy', 'سياسة الخصوصية'], lb_full: ['Open full size', 'فتح بالحجم الكامل'],
+};
+const FEATURES = [
+  ['#1B7F4B', 'Dine-in, takeaway and delivery', 'Open an order on a table, for takeaway or for delivery. Add rounds to an open table, then split the bill and take cash with change, card, credit or the customer\'s account.',
+              'صالة وسفري وتوصيل', 'افتح طلباً على طاولة أو سفري أو توصيل. أضف دفعات جديدة للطاولة المفتوحة، ثم قسّم الفاتورة واستلم نقداً مع الباقي أو بالبطاقة أو من الرصيد أو على حساب العميل.'],
+  ['#F4A300', 'Tables and floor plan', 'Every table by area, colored by what is happening: free, seated, cooking, ready, waiting for the bill or calling the waiter. Move guests to another table in one tap.',
+              'الطاولات ومخطط الصالة', 'كل الطاولات حسب المنطقة، ولونها يبيّن حالتها: متاحة، مشغولة، قيد التحضير، جاهزة، بانتظار الفاتورة أو تنادي النادل. وانقل الضيوف إلى طاولة أخرى بلمسة.'],
+  ['#E65100', 'Kitchen screen', 'New orders arrive with a beep, each one shows how long it has waited, and the cooks mark items cooking and ready. Drinks can go to a counter station instead.',
+              'شاشة المطبخ', 'تصل الطلبات الجديدة مع تنبيه صوتي، ويظهر كم انتظر كل طلب، ويعلّم الطهاة الأصناف قيد التحضير وجاهزة. ويمكن إرسال المشروبات إلى محطة الكاونتر.'],
+  ['#5E35B1', 'Two printers', 'Printer 1 prints receipts and bills at the counter, printer 2 prints kitchen tickets for each round and for cancelled items. Network ESC/POS, Windows or Android printers, 80 mm or 58 mm.',
+              'طابعتان', 'الطابعة 1 للإيصالات والفواتير عند الكاونتر، والطابعة 2 لتذاكر المطبخ لكل دفعة وللأصناف الملغاة. طابعات شبكية ESC/POS أو طابعات ويندوز وأندرويد، 80 مم أو 58 مم.'],
+  ['#0B4A2C', 'QR menu ordering', 'Print a QR card for each table. Guests scan it, see the menu with today\'s prices, order from their phone, ask for the bill or call the waiter, all served by the app itself.',
+              'الطلب من منيو QR', 'اطبع بطاقة QR لكل طاولة. يمسحها الضيوف فيرون قائمة الطعام بأسعار اليوم، ويطلبون من جوالهم، ويطلبون الفاتورة أو ينادون النادل، وكل ذلك يقدّمه التطبيق نفسه.'],
+  ['#3FAF6A', 'Menu', 'Categories, descriptions, prices and costs, sold out in one tap, what shows on the QR menu, and stock for bottled drinks.',
+              'قائمة الطعام', 'تصنيفات وأوصاف وأسعار وتكاليف، واجعل الصنف نفد بلمسة، واختر ما يظهر في منيو QR، والمخزون للمشروبات المعبأة.'],
+  ['#C62828', 'Reservations and catering', 'Book a table with guests and time, see who arrives next, and seat them in one tap. Catering orders for offices and events too.',
+              'الحجوزات والضيافة', 'احجز طاولة بعدد الضيوف والوقت، واعرف من يصل بعد قليل، وأجلسهم بلمسة. وطلبات الضيافة للمكاتب والمناسبات أيضاً.'],
+  ['#EF6C00', 'Delivery and drivers', 'Delivery orders with the address and fee, a driver for each one, on the way and delivered, and a link the customer can open to follow the order.',
+              'التوصيل والسائقون', 'طلبات توصيل بالعنوان والرسوم، وسائق لكل طلب، في الطريق ثم تم التسليم، ورابط يفتحه العميل لمتابعة طلبه.'],
+  ['#25A85A', 'WhatsApp messages', 'Tell customers their order is ready or on its way, with the order number, amount and a link, in your own words.',
+              'رسائل واتساب', 'أبلغ العملاء بجاهزية الطلب أو خروجه للتوصيل مع رقم الطلب والمبلغ ورابط المتابعة، بالصيغة التي تختارها.'],
+  ['#0288D1', 'Built-in server for several devices', 'One Windows PC or Android tablet shares the restaurant\'s database with the tills, waiters\' phones and the kitchen tablet on the local network. Devices pair by scanning a code.',
+              'خادم مدمج لعدة أجهزة', 'كمبيوتر ويندوز أو جهاز أندرويد لوحي واحد يشارك قاعدة بيانات المطعم مع الكاشيرات وجوالات النُدُل وجهاز المطبخ على الشبكة المحلية. تُقرن الأجهزة بمسح رمز.'],
+  ['#455A64', 'Staff and roles', 'Managers, cashiers, waiters, chefs and drivers, each with their hours, salary and commission, and the orders each one served.',
+              'الموظفون والأدوار', 'مديرون وكاشيرات ونُدُل وطهاة وسائقون، لكل منهم ساعات عمله وراتبه وعمولته والطلبات التي خدمها.'],
+  ['#1565C0', 'ZATCA e-invoicing', 'Tax invoices with the QR code, Phase 2 (Fatoora) signing and reporting, and a credit note when a signed invoice is voided.',
+              'الفوترة الإلكترونية (زاتكا)', 'فواتير ضريبية برمز QR، والمرحلة الثانية (فاتورة) بالتوقيع والإرسال، وإشعار دائن عند إلغاء فاتورة موقّعة.'],
+  ['#AD1457', 'Reports', 'Orders, menu items, tables, deliveries, staff, customers, sales, tax, expenses, purchases and stock, with PDF export.',
+              'التقارير', 'الطلبات وأصناف القائمة والطاولات والتوصيل والموظفون والعملاء والمبيعات والضريبة والمصروفات والمشتريات والمخزون، مع التصدير إلى PDF.'],
+  ['#6D4C41', 'Purchases, expenses and backup', 'Purchases from suppliers, expenses such as food, gas and rent, and the whole database saved to one file to restore on another device.',
+              'المشتريات والمصروفات والنسخ الاحتياطي', 'المشتريات من الموردين، والمصروفات مثل المواد الغذائية والغاز والإيجار، وحفظ قاعدة البيانات كاملة في ملف واحد لاستعادتها على جهاز آخر.'],
+];
+const FAQ = [
+  ['Is it really free?', 'Yes. You can use Quantum Restaurant for free, including to run a working restaurant. The licence (PolyForm Shield) only forbids selling it or using its code to build a competing product.',
+   'هل هو مجاني فعلاً؟', 'نعم. يمكنك استخدام كوانتم للمطاعم مجاناً، حتى لإدارة مطعم يعمل فعلاً. الرخصة (PolyForm Shield) تمنع فقط بيعه أو استخدام شيفرته لمنتج منافس.'],
+  ['Where are my orders and customers kept?', 'Only in a database on your own device, or on the main device when the others connect to it. We never receive them. Make regular backups from Settings.',
+   'أين تُحفظ الطلبات والعملاء؟', 'في قاعدة بيانات على جهازك فقط، أو على الجهاز الرئيسي عندما تتصل به الأجهزة الأخرى، ولا تصلنا أبداً. خذ نسخة احتياطية بانتظام من الإعدادات.'],
+  ['How do several devices work together?', 'Turn on the restaurant server on the Windows PC or an Android tablet in Settings › Restaurant server. On each phone or tablet on the same Wi-Fi, choose Connect to the restaurant server and scan the code shown. Every device then sees the same tables and orders.',
+   'كيف تعمل عدة أجهزة معاً؟', 'شغّل خادم المطعم على كمبيوتر ويندوز أو جهاز أندرويد لوحي من الإعدادات › خادم المطعم. وعلى كل جوال أو جهاز لوحي على نفس الواي فاي اختر الاتصال بخادم المطعم وامسح الرمز الظاهر، فترى كل الأجهزة الطاولات والطلبات نفسها.'],
+  ['How does ordering by QR code work?', 'The QR cards point to the restaurant server on your own Wi-Fi, so guests connect to that Wi-Fi and scan the card on their table. The menu opens in their phone\'s browser with no app to install. Each order waits for a member of staff to accept it, unless you let QR orders go straight to the kitchen.',
+   'كيف يعمل الطلب برمز QR؟', 'بطاقات QR تشير إلى خادم المطعم على شبكة الواي فاي الخاصة بك، فيتصل الضيوف بهذه الشبكة ويمسحون البطاقة على طاولتهم. تفتح قائمة الطعام في متصفح الجوال دون تثبيت أي تطبيق. وينتظر كل طلب موافقة أحد الموظفين، إلا إذا اخترت إرسال طلبات QR إلى المطبخ مباشرة.'],
+  ['Which printers does it work with?', 'Two printers: one for receipts and bills, one for kitchen tickets. Each can be a network receipt printer (port 9100), a Windows or Android printer, or the print dialog. With no kitchen printer, kitchen tickets go to the receipt printer.',
+   'ما الطابعات التي يعمل معها؟', 'طابعتان: واحدة للإيصالات والفواتير وأخرى لتذاكر المطبخ. ويمكن أن تكون كل منهما طابعة إيصالات شبكية (المنفذ 9100) أو طابعة ويندوز أو أندرويد أو نافذة الطباعة. وبدون طابعة مطبخ تُطبع تذاكر المطبخ على طابعة الإيصالات.'],
+  ['Does it need the internet?', 'No. Everything works offline, the QR menu included. The internet is used only when you choose to: sending an invoice to ZATCA, a WhatsApp or email message, or checking for a Windows update.',
+   'هل يحتاج إلى إنترنت؟', 'لا. كل شيء يعمل دون إنترنت، بما في ذلك منيو QR. يُستخدم الإنترنت فقط عندما تختار: إرسال فاتورة إلى زاتكا، أو رسالة واتساب أو بريد، أو البحث عن تحديث في ويندوز.'],
+  ['Is it ready for ZATCA in Saudi Arabia?', 'Yes. It prints tax invoices with the QR code (Phase 1) and can connect to Fatoora with an OTP to sign and report each invoice (Phase 2), the same way as Quantum POS.',
+   'هل هو جاهز لزاتكا في السعودية؟', 'نعم. يطبع فواتير ضريبية برمز QR (المرحلة الأولى)، ويمكن ربطه بمنصة فاتورة برمز التحقق لتوقيع كل فاتورة وإرسالها (المرحلة الثانية)، كما في كوانتم POS.'],
+];
+const MOBILE = { en: [], ar: [] };
+const SHOTS = [
+  ['home', 'Home: today at a glance', 'الرئيسية: اليوم في لمحة'],
+  ['tables', 'Tables', 'الطاولات'],
+  ['order', 'A table\'s order', 'طلب طاولة'],
+  ['new_order', 'New order', 'طلب جديد'],
+  ['kitchen', 'Kitchen screen', 'شاشة المطبخ'],
+  ['orders', 'Orders', 'الطلبات'],
+  ['menu', 'Menu', 'قائمة الطعام'],
+  ['reservations', 'Reservations', 'الحجوزات'],
+  ['reports', 'Reports', 'التقارير'],
+];
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const shot = (dir, f, c) => el('figure', {},
+  el('a', { href: dir + f + '.png', className: 'zoom', title: c }, el('img', { src: 'screenshots/small/' + f + '.jpg', alt: c, loading: 'lazy' })),
+  el('figcaption', { dir: 'auto' }, c));
+
+let lang = 'en';
+function setTab(l) {
+  document.querySelectorAll('.tabs[data-for=mobile] button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  document.getElementById('mobile').replaceChildren(...SHOTS.filter(s => AVAIL.includes(l + '-' + s[0]))
+    .map(s => shot('screenshots/', l + '-' + s[0], s[l === 'ar' ? 2 : 1])));
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.l); });
+
+function setLang(l, remember) {
+  lang = l; const ar = l === 'ar', i = ar ? 1 : 0;
+  document.documentElement.lang = l; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.innerHTML = v[i]; });
+  document.querySelectorAll('[data-href=qb]').forEach(a => { a.href = ar ? 'https://www.quantum-billing.com/ar/' : 'https://www.quantum-billing.com/en'; });
+  const btn = document.getElementById('lang');
+  btn.textContent = ar ? 'English' : 'العربية'; btn.lang = ar ? 'en' : 'ar';
+  document.title = ar ? 'كوانتم للمطاعم: نقطة بيع مجانية للمطاعم والمقاهي تعمل بدون إنترنت' : 'Quantum Restaurant: free restaurant and cafe POS that works offline, in Arabic and English';
+  document.getElementById('features-list').replaceChildren(...FEATURES.map(f =>
+    el('div', { className: 'feature' }, el('i', { style: 'background:' + f[0] }), el('h3', { textContent: f[ar ? 3 : 1] }), el('p', { textContent: f[ar ? 4 : 2] }))));
+  document.getElementById('faq-list').replaceChildren(...FAQ.map(q =>
+    el('details', {}, el('summary', { textContent: q[ar ? 2 : 0] }), el('p', { textContent: q[ar ? 3 : 1] }))));
+  document.getElementById('hero-shot').replaceChildren(AVAIL.includes(l + '-home') ? shot('screenshots/', l + '-home', ar ? 'الرئيسية' : 'Home') : el('img', { src: 'icon.png', alt: '', className: 'hero-shot' }));
+  document.getElementById('screens').hidden = !AVAIL.some(a => a.startsWith(l + '-'));
+  setTab(l);
+  if (remember) { try { localStorage.setItem('qrm_lang', l); } catch (e) {} history.replaceState(null, '', '?lang=' + l + location.hash); }
+}
+document.getElementById('lang').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar', true));
+
+// Image viewer: any a.zoom opens here; arrows move within the same gallery.
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+let items = [], at = 0, lastFocus = null;
+function render() {
+  const a = items[at]; lbImg.classList.remove('ready');
+  lbImg.src = a.href; lbImg.alt = a.title;
+  document.getElementById('lb-cap').textContent = a.title;
+  document.getElementById('lb-count').textContent = items.length > 1 ? `${at + 1} / ${items.length}` : '';
+  document.getElementById('lb-full').href = a.href;
+  const many = items.length > 1;
+  document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = !many;
+  // Load the neighbours early so the arrows feel instant.
+  if (many) [1, -1].forEach(d => { new Image().src = items[(at + d + items.length) % items.length].href; });
+}
+lbImg.addEventListener('load', () => lbImg.classList.add('ready'));
+function openLb(a) {
+  const group = a.closest('.gallery, .phones') || a.parentElement;
+  items = [...group.querySelectorAll('a.zoom')]; at = items.indexOf(a);
+  lastFocus = document.activeElement; lb.classList.add('open'); document.body.classList.add('locked');
+  render(); document.getElementById('lb-x').focus();
+}
+function closeLb() { lb.classList.remove('open'); document.body.classList.remove('locked'); lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+const step = d => { at = (at + d + items.length) % items.length; render(); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.zoom');
+  if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openLb(a); }
+});
+document.getElementById('lb-x').onclick = closeLb;
+// Left/right follow the screen in both languages: "next" is always the right arrow.
+document.getElementById('lb-prev').onclick = () => step(-1);
+document.getElementById('lb-next').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+});
+let sx = null;
+lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+});
+
+
+const AVAIL = [];
+{
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('qrm_lang'); } catch (e) {}
+  const nav = (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+  setLang(q === 'ar' || q === 'en' ? q : (saved || nav), false);
+}
+</script>
+</body>
+</html>

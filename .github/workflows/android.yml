@@ -1,0 +1,120 @@
+# Builds the Android app (APK + AAB). No local Flutter install is needed:
+# `flutter create` fills in the standard platform files on the runner.
+# Signed with the upload key when the ANDROID_KEYSTORE_* secrets exist,
+# otherwise with debug keys (fine for testing, not for Google Play).
+name: Android
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['**.md', 'LICENSE']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to Google Play production (tags always publish)
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate the standard Flutter platform files
+        run: |
+          flutter --version
+          flutter create --org com.quantumbilling --project-name restaurant_manager --platforms android .
+          rm -rf test
+          # App name comes from res/values*/strings.xml (translated).
+          sed -i 's/android:label="[^"]*"/android:label="@string\/app_name"/' android/app/src/main/AndroidManifest.xml
+          # The shop server and the network receipt printer are plain http/TCP on the shop's Wi-Fi.
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application android:usesCleartextTraffic="true"|' android/app/src/main/AndroidManifest.xml
+          grep -n "INTERNET\|usesCleartextTraffic" android/app/src/main/AndroidManifest.xml
+          git status --short
+      - run: flutter pub get
+      - name: Resolved package versions
+        run: flutter pub deps --style=compact | head -60
+      - name: App icons
+        run: dart run flutter_launcher_icons
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Configure release signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEYSTORE_TYPE: ${{ secrets.ANDROID_KEYSTORE_TYPE }}
+        if: env.KEYSTORE_BASE64 != ''
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore
+          cat > android/key.properties <<EOP
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}
+          keyAlias=$KEY_ALIAS
+          storeFile=upload-keystore
+          storeType=${KEYSTORE_TYPE:-pkcs12}
+          EOP
+      - name: Build APK and app bundle
+        run: |
+          flutter build apk --release --build-number=${{ github.run_number }}
+          flutter build appbundle --release --build-number=${{ github.run_number }}
+      - name: Check the release signature
+        run: |
+          keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab | head -12
+      - name: Play upload copy without native debug symbols
+        # The full bundle is over the size the Play Console upload accepts
+        # from our tooling; users never receive these symbols anyway.
+        if: hashFiles('android/key.properties') != ''
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEYSTORE_TYPE: ${{ secrets.ANDROID_KEYSTORE_TYPE }}
+        run: |
+          cd build/app/outputs/bundle/release
+          cp app-release.aab app-release-play.aab
+          zip -q -d app-release-play.aab 'BUNDLE-METADATA/com.android.tools.build.debugsymbols/*'
+          zip -q -d app-release-play.aab 'META-INF/*' || true
+          jarsigner -digestalg SHA-256 -storetype "${KEYSTORE_TYPE:-pkcs12}"             -keystore "$GITHUB_WORKSPACE/android/app/upload-keystore"             -storepass "$KEYSTORE_PASSWORD" -keypass "${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"             app-release-play.aab "$KEY_ALIAS"
+          jarsigner -verify app-release-play.aab | tail -1
+          ls -la
+      - name: Check Google Play key
+        id: play
+        env:
+          KEY: ${{ secrets.GOOGLE_PLAY_JSON_KEY }}
+        run: echo "configured=$([ -n "$KEY" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Publish to Google Play (production)
+        # On a version tag (git tag v1.2.0 && git push --tags) or a manual run with "publish".
+        if: steps.play.outputs.configured == 'true' && (startsWith(github.ref, 'refs/tags/v') || inputs.publish)
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_JSON_KEY }}
+          packageName: com.quantumbilling.restaurant
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          track: production
+          status: completed
+          whatsNewDirectory: distribution/whatsnew
+      - name: Clean up signing files
+        if: always()
+        run: rm -f android/key.properties android/app/upload-keystore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quantum-restaurant-${{ github.run_number }}
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/bundle/release/app-release.aab
+            build/app/outputs/bundle/release/app-release-play.aab
+            pubspec.lock
+
