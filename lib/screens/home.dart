@@ -225,7 +225,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 color: const Color(0xFFFFF3D6),
                 child: ListTile(
                   leading: const Icon(Icons.qr_code_2_rounded, color: Color(0xFF8A5B00)),
-                  title: Text(tr('qr_waiting').replaceAll('{n}', '${b.pending}'),
+                  title: Text(b.pending == 1 ? tr('qr_waiting_1') : tr('qr_waiting').replaceAll('{n}', '${b.pending}'),
                       style: const TextStyle(color: Color(0xFF6B4A00), fontWeight: FontWeight.bold)),
                   trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFF6B4A00)),
                   onTap: () => _open(const OrdersScreen()),

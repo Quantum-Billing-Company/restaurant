@@ -694,6 +694,7 @@ class S {
     'qr_takeaway_hint': ['Guests give their name and phone, and collect at the counter', 'يكتب الضيف اسمه وجواله ويستلم من الكاشير'],
     'qr_unknown': ['This code is not in use any more. Please ask a waiter.', 'هذا الرمز لم يعد مستخدماً. يرجى سؤال النادل.'],
     'qr_waiting': ['{n} orders from guests\' phones are waiting', '{n} طلبات من جوالات الضيوف بالانتظار'],
+    'qr_waiting_1': ['An order from a guest\'s phone is waiting', 'طلب من جوال ضيف بالانتظار'],
     'qr_wifi_hint': ['Guests\' phones must be on the restaurant\'s Wi-Fi, and this server must stay on.', 'يجب أن تكون جوالات الضيوف على شبكة المطعم، وأن يبقى الخادم يعمل.'],
     'ready_or_out': ['Ready or on the way', 'جاهز أو في الطريق'],
     'remove_line': ['Take off the order', 'حذف من الطلب'],

@@ -181,6 +181,8 @@ void main() {
       for (final name in [s('Mixed grill', 'مشاوي مشكلة'), s('Hummus', 'حمص'), s('Fattoush', 'فتوش'), s('Hummus', 'حمص')]) {
         final g = find.text(name);
         if (g.evaluate().isNotEmpty) {
+          await t.ensureVisible(g.first);
+          await t.pump(const Duration(milliseconds: 300));
           await t.tap(g.first);
           await settle();
         }
